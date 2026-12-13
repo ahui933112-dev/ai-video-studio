@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07070b;
+  --color-panel: #101017;
+  --color-panel2: #171722;
+  --color-line: #262637;
+  --color-muted: #8d8da8;
+  --color-accent: #8b5cf6;
+  --color-electric: #3b82f6;
+  --font-sans: "Inter", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--color-bg);
+  color: #e8e8f2;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: color-mix(in srgb, var(--color-accent) 50%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: #2c2c42 transparent; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .fade-up, .animate-pulse, .animate-spin { animation: none !important; } }
+
+input[type=range].dual { -webkit-appearance: none; appearance: none; background: transparent; pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+input[type=range].dual::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; border-radius: 9999px; background: #fff; border: 3px solid var(--color-accent); cursor: grab; }
+input[type=range].dual::-moz-range-thumb { pointer-events: auto; width: 16px; height: 16px; border-radius: 9999px; background: #fff; border: 3px solid var(--color-accent); cursor: grab; }

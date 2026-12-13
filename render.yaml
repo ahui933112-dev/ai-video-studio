@@ -1,0 +1,18 @@
+# Render Blueprint — ไม่มี API key ในไฟล์นี้ (ผู้ใช้ใส่ key ของตัวเองในหน้า Settings ของแอป)
+services:
+  - type: web
+    name: ai-video-studio
+    runtime: docker
+    plan: starter          # ต้องเป็นแผนเสียเงินจึงมี Persistent Disk (แผนฟรีไม่มีดิสก์ ข้อมูลหายเมื่อรีสตาร์ต)
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 20
+    envVars:
+      - key: MAX_UPLOAD_MB
+        value: "500"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: REGISTRATION_OPEN
+        value: "1"
